@@ -1,8 +1,8 @@
 # 정의
 > 참고: www.mcublog.co.kr
 
-Motorola사에서 처음 고안한 통신 방식임.
-MCU와 주변 장치들 간의 Serial통신을 위한 규약이고 통신을 하는 Device들을 하나의 Master device와 여러 개의 Slave device로 구분한다.
+Motorola사에서 처음 고안한 통신 방식임.<br />
+MCU와 주변 장치들 간의 Serial통신을 위한 규약이고 통신을 하는 Device들을 하나의 Master device와 여러 개의 Slave device로 구분한다.<br />
 보통은 Master deivce는 MCU이고 Slave device는 주변장치이다.
 
 <br />
