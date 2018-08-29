@@ -43,6 +43,6 @@ Master장치가 여러 개의 Slave 중 하나를 지정하기 위한 신호핀.
 <br />
 
 # 3-Wire, 4-Wire?
-3-Wire는 Slave가 SS핀을 GND에 연결하여 항상 데이터를 수신할 준비를 하는 경우를 뜻하고, 4-Wire는 Slave가 SS핀이 Master로부터 신호를 받았을 경우에만 데이터를 수신할 준비를 하는 경우를 뜻한다.
+3-Wire는 Slave가 SS핀을 GND에 연결하여 항상 데이터를 수신할 준비를 하는 경우를 뜻하고, 4-Wire는 Slave가 SS핀이 Master로부터 신호를 받았을 때만 데이터를 수신할 준비를 하는 경우를 뜻한다.
 
 
