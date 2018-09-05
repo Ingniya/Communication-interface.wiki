@@ -48,15 +48,15 @@ Master장치가 여러 개의 Slave 중 하나를 지정하기 위한 신호핀.
 <br />
 
 # 전송방식 예제
-![image](https://user-images.githubusercontent.com/30428052/45091644-11dc0f00-b14e-11e8-8338-d398c8150302.png) <br />
-![image](https://user-images.githubusercontent.com/30428052/45091655-1f919480-b14e-11e8-84c8-7aabe0cd4f86.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091957-f3c2de80-b14e-11e8-88d3-067af7ffc4f5.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091961-f6253880-b14e-11e8-9afd-647d67e49463.png) <br />
 **<<AD9171의 SPI Instruction byte format>>**
 <br />
 
-![image](https://user-images.githubusercontent.com/30428052/45091609-fffa6c00-b14d-11e8-9cbf-90e6d0cc7b4e.png) <br />
-![image](https://user-images.githubusercontent.com/30428052/45091696-39cb7280-b14e-11e8-9728-1e5a3e4f43a4.png) <br />
-![image](https://user-images.githubusercontent.com/30428052/45091704-3df79000-b14e-11e8-9212-9f3f67564309.png) <br />
-![image](https://user-images.githubusercontent.com/30428052/45091708-4223ad80-b14e-11e8-9bb6-9c1542653caf.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091966-f7eefc00-b14e-11e8-8c4a-a08bb2013df2.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091968-fa515600-b14e-11e8-9e93-7e23266f7598.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091971-fcb3b000-b14e-11e8-9c68-d093da4da519.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091977-fe7d7380-b14e-11e8-8cae-a442efcf7b69.png) <br />
 **<<AD9171의 SPI Interface Timing>>**
 <br />
 
