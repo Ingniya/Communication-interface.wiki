@@ -1,3 +1,4 @@
+![]( Communication-interface/6_symbol.JPG     )
 # 정의
 > 참고: www.mcublog.co.kr
 
