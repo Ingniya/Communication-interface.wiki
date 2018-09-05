@@ -45,4 +45,19 @@ Master장치가 여러 개의 Slave 중 하나를 지정하기 위한 신호핀.
 # 3-Wire, 4-Wire?
 3-Wire는 Slave가 SS핀을 GND에 연결하여 항상 데이터를 수신할 준비를 하는 경우를 뜻하고, 4-Wire는 Slave가 SS핀이 Master로부터 신호를 받았을 때만 데이터를 수신할 준비를 하는 경우를 뜻한다.
 
+<br />
+
+# 전송방식 예제
+![image](https://user-images.githubusercontent.com/30428052/45091644-11dc0f00-b14e-11e8-8338-d398c8150302.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091655-1f919480-b14e-11e8-84c8-7aabe0cd4f86.png) <br />
+**<<AD9171의 SPI Instruction byte format>>**
+<br />
+
+![image](https://user-images.githubusercontent.com/30428052/45091609-fffa6c00-b14d-11e8-9cbf-90e6d0cc7b4e.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091696-39cb7280-b14e-11e8-9728-1e5a3e4f43a4.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091704-3df79000-b14e-11e8-9212-9f3f67564309.png) <br />
+![image](https://user-images.githubusercontent.com/30428052/45091708-4223ad80-b14e-11e8-9bb6-9c1542653caf.png) <br />
+**<<AD9171의 SPI Interface Timing>>**
+<br />
+
 
