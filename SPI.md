@@ -152,6 +152,8 @@ uint8_t SpiRead(uint16_t addr)
         SpiCtrlOutReg->bits.SCLK = 1;
     }
     SpiCtrlOutReg->bits.CS = 1;
+
+    return data;
 }
 
 ```
