@@ -69,7 +69,85 @@ Slave에게 보낼 데이터를 가리키거나 Slave에서 보내어온 데이�
 
 <br />
 
+## struct i2c_rdwr_ioctl_data 
+```c
+#include <linux/i2c-dev.h>
 
+struct i2c_rdwr_ioctl_data {
+    struct i2c_msg *msgs;
+    __u32 nmsgs;
+};
+```
+### 설명
+ioctl()함수를 통해 Driver로 전달한 mesg들을 지정한다.<br />
+
+### 멤버
+**msgs**<br />
+mesg들의 집합을 가리키는 포인터<br />
+
+**nmsgs**<br />
+전달할 mesg들의 개수<br />
+
+<br />
+
+## ioctl flag
+```c
+#include <linux/i2c-dev.h>
+
+#define I2C_RETRIES	0x0701
+#define I2C_TIMEOUT	0x0702
+
+#define I2C_SLAVE	0x0703
+#define I2C_SLAVE_FORCE	0x0706
+
+#define I2C_TENBIT	0x0704
+
+#define I2C_FUNCS	0x0705
+
+#define I2C_RDWR	0x0707
+
+#define I2C_PEC		0x0708
+#define I2C_SMBUS	0x0720
+```
+### 설명
+ioctl()함수로 I2C Driver를 사용할 때 사용해야 하는 Flag.<br />
+
+**I2C_RETRIES**<br />
+명령의 첫 시도가 실패했을 때, 재시도할 횟수 지정<br />
+
+**I2C_TIMEOUT**<br />
+timeout값을 10ms단위로 설정<br />
+
+**I2C_SLAVE, I2C_SLAVE_FORCE**<br />
+Slave address 지정.<br />
+
+**I2C_TENBIT**<br />
+ioctl()의 argp값을 0으로 지정했을 때, 통신할 Slave address bit는 7bit. 0이 아닌 값으로 지정했을 때는 10bit<br />
+
+**I2C_FUNCS**<br />
+argp로 지정한 포인터로 The adapter functionality mask를 얻어온다.<br />
+
+**I2C_RDWR**<br />
+Register값을 Read or Write한다.<br />
+
+**I2C_PEC**<br />
+argp를 0이 아닌 값으로 지정하면, SMBus로 PEC을 사용할 수 있도록 활성화.<br />
+
+**I2C_SMBUS**<br />
+Read or Write를 smbus를 이용하여 한다.<br />
+
+<br />
+
+### argp
+```c
+#include <sys/ioctl.h>
+
+int ioctl(int fd, int request, ...);
+```
+　3번째 인수는 argp(argument pointer)로 생략 가능하지만, I2C Driver를 사용할 땐 생략하면 안된다.<br />
+　i2c driver의 argp는 flag가 I2C_FUNCS, I2C_RDWR, I2C_SMBUS가 아닌 경우엔 unsigned long형 변수를 지정해야 한다. flag가 I2C_FUNCS일 땐 argp를 unsinged long형 pointer로 지정해야하고, I2C_RDWR일 땐 struct i2c_rdwr_ioctl_data형 Pointer로 지정해야 하며, I2C_SMBUS일 땐 struct i2c_smbus_ioctl_data형 Pointer를 지정해야 한다.<br />
+ 
+<br />
 
 <br />
  
