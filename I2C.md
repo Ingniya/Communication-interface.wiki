@@ -152,3 +152,113 @@ int ioctl(int fd, int request, ...);
 <br />
  
 # 사용법
+## Read
+```c
+#include <sys/ioctl.h>
+#include <linux/i2c.h>
+#include <linux/i2c-dev.h>
+#include <stdio.h>
+#include <fcntl.h>
+#include <stdint.h>
+
+#define I2C_ADDRESS_SLAVE 0x68
+#define i2c_dev "/dev/i2c-0"
+
+bool read_from_slave(uint16_t addr, uint8_t *data)
+{
+    int fd;
+    struct i2c_rdwr_ioctl_data ioctl_data;
+    struct i2c_msg msg[2];
+    uint8_t inter_data[2];
+    int result;
+    bool ret;
+    
+    fd = open(i2c_dev, O_RDWR);
+    if(fd < 0){
+        perror("<<ERROR>> FAILED to open I2C\n");
+        return false;
+    }
+    
+    inter_data[0] = (addr>>8) & 0xff;
+    inter_data[1] = addr & 0xff;
+    
+    msg[0].addr = I2C_ADDRESS_SLAVE;
+    msg[0].flags = 0;
+    msg[0].len = 2;
+    msg[0].buf = inter_data;
+    
+    msg[1].addr = I2C_ADDRESS_SLAVE;
+    msg[1].flags = i2C_M_RD;
+    msg[1].len = 1;
+    msg[1].buf = &(inter_data[0]);
+    
+    ioctl_data.msgs = msg;
+    ioctl_data.nmsgs = 2;
+    
+    result = ioctl(fd, I2C_RDWR, &ioctl_data);
+    if(result >= 0){
+        *data = inter_data[0];
+        ret = true;
+    }
+    else {
+        fprintf(stderr, "<<ERRNO>> Mesg: %s\n", strerror(errno));
+        perror("<<ERROR>> FAILED to do I2C IOCTL\n");
+        ret = false;
+    }
+
+	return ret;
+}
+```
+
+## Write
+```c
+#include <stdio.h>
+#include <fcntl.h>
+#include <stdint.h>
+#include <sys/ioctl.h>
+#include <linux/i2c.h>
+#include <linux/i2c-dev.h>
+
+#define i2c_dev "/dev/i2c-0"
+#define I2C_ADDRESS_SLAVE 0x68
+
+bool write_to_slave(uint16_t addr, uint8_t data)
+{
+    int fd;
+    int result;
+    bool ret;
+    uint8_t inter_data[3];
+    struct i2c_msg msg;
+    struct i2c_rdwr_ioctl_data ioctl_data;
+    
+    fd = open(i2c_dev, O_RDWR);
+    if(fd < 0){
+        perror("<<ERROR>> FAILED to open I2C\n");
+        return false;
+    }
+    
+    inter_data[0] = (addr>>8) & 0xff;
+    inter_data[1] = addr & 0xff;
+    inter_data[2] = data;
+    
+    msg.addr = I2C_ADDRESS_SLAVE;
+    msg.flags = 0;
+    msg.len = 3;
+    msg.buf = inter_data;
+    
+    ioctl_data.msgs = &msg;
+    ioctl_data.nmsgs = 1;
+    
+    result = ioctl(fd, I2C_RDWR, &ioctl_data);
+    if(result >= 0){
+        ret = true;
+    }
+    else {
+        fprintf(stderr, "<<ERRNO>> Mesg: %s\n", strerror(errno));
+        perror("<<ERROR>> FAILED to do I2C IOCTL\n");
+        ret = false;
+    }
+    
+    return ret;
+}
+```
