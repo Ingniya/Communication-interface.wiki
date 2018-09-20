@@ -206,7 +206,7 @@ bool read_from_slave(uint16_t addr, uint8_t *data)
         ret = false;
     }
 
-	return ret;
+    return ret;
 }
 ```
 
