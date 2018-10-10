@@ -248,7 +248,7 @@ bool write_to_slave(uint16_t addr, uint8_t data)
     msg.len = 3;
     msg.buf = inter_data;
     
-    ioctl_data.msgs = msg;
+    ioctl_data.msgs = &msg;
     ioctl_data.nmsgs = 1;
     
     result = ioctl(fd, I2C_RDWR, &ioctl_data);
