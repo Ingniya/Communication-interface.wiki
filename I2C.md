@@ -206,6 +206,8 @@ bool read_from_slave(uint16_t addr, uint8_t *data)
         ret = false;
     }
 
+    close(fd);
+
     return ret;
 }
 ```
@@ -259,6 +261,8 @@ bool write_to_slave(uint16_t addr, uint8_t data)
         ret = false;
     }
     
+    closd(fd);
+
     return ret;
 }
 ```
